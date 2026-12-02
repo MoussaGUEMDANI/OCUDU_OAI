@@ -1,0 +1,43 @@
+# OCUDU CU (CU-CP + CU-UP in one process) - Server 2 (O-CU)
+# Pairs with the OCUDU DU on Server 3 (du.yml).
+#
+#   N2 / N3  : CU 192.168.2.40 (eno2)  ->  core AMF/UPF 192.168.1.41
+#              (host route on the CU server: 192.168.1.41 via the core's 192.168.2.x address)
+#   F1-C/F1-U: CU 192.168.4.40 (enp14s0f3np3)  <->  DU 192.168.4.41 (Server 3)
+#
+# Same PLMN / TAC / slices as the mono gNB config.
+
+cu_cp:
+  amf:
+    addrs: 192.168.1.41
+    port: 38412
+    bind_addrs: 192.168.2.40
+    supported_tracking_areas:
+      - tac: 1
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+              - sst: 1
+                sd: 0x010203
+  f1ap:
+    bind_addrs: 192.168.4.40          # F1-C (SCTP 38472): the DU connects here
+
+cu_up:
+  ngu:
+    socket:
+      - bind_addr: 192.168.2.40      # N3 (GTP-U) towards the UPF
+  f1u:
+    socket:
+      - bind_addr: 192.168.4.40       # F1-U (GTP-U) towards the DU
+
+log:
+  filename: cu.log
+  all_level: info                    # same levels as the DU / mono configs
+  ngap_level: info
+  f1ap_level: info
+  rrc_level: info
+  pdcp_level: info
+  sdap_level: info
+  gtpu_level: info
+  f1u_level: info

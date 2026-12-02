@@ -1,0 +1,13 @@
+# /etc/systemd/system/oran-phc2sys-benetel-ru.service
+[Unit]
+Description=E810 PHC from system clock for Benetel RAN650 (-O 0)
+Requires=oran-ptp4l-benetel-ru.service
+After=oran-ptp4l-benetel-ru.service
+PartOf=oran-ptp4l-benetel-ru.service
+Conflicts=oran-phc2sys-pegatron-ru.service oran-phc2sys-liteon-ru.service
+[Service]
+ExecStart=/usr/local/sbin/phc2sys -s CLOCK_REALTIME -c /dev/ptp0 -O 0 -m
+Restart=on-failure
+RestartSec=2
+[Install]
+WantedBy=multi-user.target

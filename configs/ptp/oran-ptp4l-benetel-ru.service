@@ -1,0 +1,11 @@
+# /etc/systemd/system/oran-ptp4l-benetel-ru.service
+[Unit]
+Description=PTP grandmaster for Benetel RAN650 (E810 port 1, LLS-C1)
+After=oran-e810-sriov.service oran-e810-sriov-pegatron.service
+Conflicts=oran-ptp4l-pegatron-ru.service oran-ptp4l-liteon-ru.service
+[Service]
+ExecStart=/usr/local/sbin/ptp4l -i enp193s0f1np1 -m -f /etc/ptp4l.conf --tx_timestamp_timeout=100
+Restart=on-failure
+RestartSec=2
+[Install]
+WantedBy=multi-user.target

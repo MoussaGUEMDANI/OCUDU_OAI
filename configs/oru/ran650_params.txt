@@ -1,0 +1,26 @@
+# Benetel RAN650 O-RU (Cat-A, 4T4R, split 7.2x)
+# Values set in /etc/ru_config.cfg on the O-RU during the experiments.
+# All other parameters are left at their default values.
+
+mimo_mode=1_2_3_4_4x4
+bandwidth_hz=100000000
+centre_frequency_hz=3950400000
+tx_power_dbm=35
+downlink_scaling=0
+compression=dynamic_compressed          # 9-bit BFP, dynamic compression header
+
+# TDD: 5 ms, DDDDDDDSUU (written as two patterns, DDDD + DDDSUU)
+tdd_pattern_1=DDDD
+tdd_pattern_2=DDDSUU
+special_slots_symbols=DDDDDDGGGGUUUU    # 6 DL, 4 guard, 4 UL symbols
+
+prach_format=short
+prach_freq_offset_dynamic=true
+
+c_plane_du_mac=00:11:22:33:44:56        # DU MAC used in the gNB / O-DU configs
+u_plane_du_mac=00:11:22:33:44:56
+c_plane_du_vlan=3
+u_plane_du_vlan_uplink=3
+u_plane_du_vlan_downlink=3
+
+synce_enable=false                      # synchronization through PTP only (LLS-C1, T-TSC)

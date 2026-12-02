@@ -1,0 +1,5 @@
+Role:   5G core (Open5GS)
+CPU:    Intel Core i7-8700 (6 cores, 12 threads)
+OS:     Ubuntu 22.04.5 LTS
+Kernel: 5.15.0-1032-realtime
+BH NIC: Intel 82599ES 10GbE (ixgbe)

@@ -1,0 +1,10 @@
+Role:           gNB (monolithic) / O-DU (disaggregated)
+CPU:            AMD Ryzen Threadripper PRO 7955WX (16 cores, SMT off)
+OS:             Ubuntu 22.04.5 LTS
+Kernel:         6.8.1-1061-realtime (PREEMPT_RT)
+Isolated cores: 4-15 (12 cores)
+Boot params:    isolcpus=domain,4-15 nohz_full=4-15 rcu_nocbs=4-15 irqaffinity=0-3
+                hugepages=20 (1G) amd_iommu=on iommu=pt mitigations=off amd_pstate=active
+Governor:       performance
+FH NIC:         Intel E810-C (ice, firmware 4.32), VFs on vfio-pci (DPDK)
+BH/MH NIC:      Intel 82599ES 10GbE (ixgbe)

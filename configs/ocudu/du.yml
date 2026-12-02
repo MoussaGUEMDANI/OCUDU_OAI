@@ -1,0 +1,126 @@
+# SPDX-FileCopyrightText: Copyright (C) 2021-2026 Software Radio Systems Limited
+# SPDX-License-Identifier: BSD-3-Clause-Open-MPI
+
+
+# This example configuration outlines how to configure the OCUDU CU/DU to use an O-RU and split 7.2. This is specifically for use
+# with the Benetel RAN650 O-RU. This config will create a single TDD MIMO cell transmitting in band n77, with 100 MHz bandwidth and 30 kHz sub-carrier-spacing.
+# The parameters used to configure the RU are found in the `ru_ofh` sub-section. This configuration makes use of the OFH Lib from SRS to enable split 7.2.
+
+# OCUDU DU (disaggregated) - Benetel RAN650 - n77 100 MHz - 4T4R - 3950.40 MHz
+# Same cell / RU / ru_ofh / log / metrics settings as the mono gNB config
+# (gnb_mono.yml); only f1ap/f1u replace cu_cp/amf.
+
+# F1 runs on the direct 10 Gbps link between Server 3 (O-DU) and Server 2 (O-CU)
+f1ap:
+  addrs: 192.168.4.40           # Server 2 (O-CU), F1-C, SCTP 38472
+  bind_addrs: 192.168.4.41      # Server 3 (O-DU), port facing Server 2
+
+f1u:
+  socket:
+    -
+      bind_addr: 192.168.4.41
+
+hal:
+  eal_args: "--lcores (0-3)@(4-7) -a 0000:c1:09.0 --file-prefix=gnb --log-level=lib.eal:error --log-level=pmd:error -d /opt/dpdk/24.11.2/lib/x86_64-linux-gnu/dpdk/pmds-25.0/librte_common_iavf.so -d /opt/dpdk/24.11.2/lib/x86_64-linux-gnu/dpdk/pmds-25.0/librte_net_iavf.so"
+
+
+ru_ofh:
+  t1a_max_cp_dl: 535
+  t1a_min_cp_dl: 286
+  t1a_max_cp_ul: 535
+  t1a_min_cp_ul: 286
+  t1a_max_up: 390
+  t1a_min_up: 80
+  ta4_max: 500
+  ta4_min: 25
+  is_prach_cp_enabled: true
+  compr_method_ul: bfp
+  compr_bitwidth_ul: 9
+  compr_method_dl: bfp
+  compr_bitwidth_dl: 9
+  compr_method_prach: bfp
+  compr_bitwidth_prach: 9
+  enable_ul_static_compr_hdr: false
+  enable_dl_static_compr_hdr: false
+  ru_reference_level_dBFS: -12
+  subcarrier_rms_backoff_dB: 0
+  cells:
+    - network_interface: 0000:c1:09.0
+      ru_mac_addr: XX:XX:XX:XX:XX:XX
+      du_mac_addr: 00:11:22:33:44:56
+      vlan_tag_cp: 3
+      vlan_tag_up: 3
+      prach_port_id: [4, 5, 6, 7]
+      dl_port_id: [0, 1, 2, 3]
+      ul_port_id: [0, 1, 2, 3]
+
+cell_cfg:
+  dl_arfcn: 663360 
+  band: 77
+  channel_bandwidth_MHz: 100
+  common_scs: 30
+  plmn: "00101"
+  tac: 1
+  pci: 1
+  nof_antennas_dl: 4
+  nof_antennas_ul: 4
+  prach:
+    prach_config_index: 159
+    prach_root_sequence_index: 1
+    zero_correlation_zone: 0
+  ssb:
+    ssb_block_power_dbm: 0
+  tdd_ul_dl_cfg:
+    dl_ul_tx_period: 10
+    nof_dl_slots: 7
+    nof_dl_symbols: 6
+    nof_ul_slots: 2
+    nof_ul_symbols: 4
+
+  pdsch:
+    mcs_table: qam256
+
+  pusch:
+    mcs_table: qam256
+
+log:
+  filename: du.log              
+  all_level: info                       
+  f1ap_json_enabled: true                  
+  mac_level: info                       
+  rlc_level: info                      
+  f1u_level: info                      
+  gtpu_level: info                      
+  phy_level: info                       
+  ofh_level: info                       
+  radio_level: info                       
+
+
+remote_control:
+  enabled: true                        
+  bind_addr: 127.0.0.1                 
+  port: 8001                      
+
+metrics:
+  autostart_stdout_metrics: true       
+  enable_json: true                   
+  enable_verbose: true                
+  layers:
+    enable_app_usage: true            
+    enable_ngap: true                 
+    enable_e1ap: true              
+    enable_pdcp: true                 
+    enable_nrup_cu: true              
+    enable_rrc: true                   
+    enable_sched: true                 
+    enable_rlc: true                  
+    enable_mac: true           
+    enable_du_low: true               
+    enable_ru: true                   
+  
+  periodicity:
+    app_usage_report_period: 1000      
+    cu_cp_report_period: 1000          
+    cu_up_report_period: 1000           
+    du_report_period: 1000              
+    executors_report_period: 1000                     

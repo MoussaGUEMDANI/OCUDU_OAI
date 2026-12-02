@@ -1,0 +1,11 @@
+Role:           O-CU (disaggregated); monolithic gNB in the computing-platform test
+CPU:            AMD Ryzen Threadripper PRO 7995WX (96 cores, SMT off)
+OS:             Ubuntu 26.04.1 LTS
+Kernel:         7.0.0-44-realtime (PREEMPT_RT)
+Isolated cores: 8-19 (12 cores)
+Boot params:    isolcpus=domain,8-19 nohz_full=8-19 rcu_nocbs=8-19 irqaffinity=0-7
+                hugepages=32 (1G) amd_iommu=on iommu=pt mitigations=off amd_pstate=active
+Governor:       performance
+BH NIC:         Aquantia AQC113 10GbE (atlantic)
+MH NIC:         Intel E810-C (ice, firmware 4.32)
+FH NIC:         Intel E810-C, VFs on vfio-pci (DPDK)
