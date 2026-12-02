@@ -21,3 +21,8 @@ Configurations and scripts for the paper "Monolithic versus Disaggregated
 - `configs/open5gs/`: AMF, SMF, and UPF configurations
 - `configs/ptp/`: ptp4l and phc2sys configuration (Server 3 is the T-GM)
 - `scripts/metric/metric_collectors/`: RAN, CPU, and fronthaul metric collectors
+
+## Citation
+M. Guemdani, H. De Oliveira, P. Gu, M. Kaneko, and S. Secci,
+"Monolithic versus Disaggregated 5G-RAN Open Systems,"
+HAL preprint hal-05753391, 2026. [Online]. Available: https://hal.science/hal-05753391
