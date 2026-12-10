@@ -26,3 +26,13 @@ Configurations and scripts for the paper "Monolithic versus Disaggregated
 M. Guemdani, H. De Oliveira, P. Gu, M. Kaneko, and S. Secci,
 "Monolithic versus Disaggregated 5G-RAN Open Systems,"
 HAL preprint hal-05753391, 2026. [Online]. Available: https://hal.science/hal-05753391
+
+```bibtex
+@unpublished{guemdani2026monolithic,
+  author = {Guemdani, Moussa and De Oliveira, Hugo and Gu, Pengwenlong and Kaneko, Megumi and Secci, Stefano},
+  title  = {Monolithic versus Disaggregated 5G-RAN Open Systems},
+  note   = {HAL preprint hal-05753391},
+  year   = {2026},
+  url    = {https://hal.science/hal-05753391}
+}
+```
