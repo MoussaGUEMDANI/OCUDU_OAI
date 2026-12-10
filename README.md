@@ -23,13 +23,13 @@ Configurations and scripts for the paper "Monolithic versus Disaggregated
 - `scripts/metric/metric_collectors/`: RAN, CPU, and fronthaul metric collectors
 
 ## Citation
-M. Guemdani, H. De Oliveira, P. Gu, M. Kaneko, and S. Secci,
+M. Guemdani, H. De Oliveira, P. Gu, M. Kaneko, R.-G. Cheng, C. D. Phung, and S. Secci,
 "Monolithic versus Disaggregated 5G-RAN Open Systems,"
 HAL preprint hal-05753391, 2026. [Online]. Available: https://hal.science/hal-05753391
 
 ```bibtex
 @unpublished{guemdani2026monolithic,
-  author = {Guemdani, Moussa and De Oliveira, Hugo and Gu, Pengwenlong and Kaneko, Megumi and Secci, Stefano},
+  author = {Guemdani, Moussa and De Oliveira, Hugo and Gu, Pengwenlong and Kaneko, Megumi and Cheng, Ray-Guang and Phung, Chi Dung and Secci, Stefano},
   title  = {Monolithic versus Disaggregated 5G-RAN Open Systems},
   note   = {HAL preprint hal-05753391},
   year   = {2026},
